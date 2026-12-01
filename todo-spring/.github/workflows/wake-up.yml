@@ -1,0 +1,20 @@
+name: Wake Up Render Backend
+
+on:
+  schedule:
+    # Пингуем каждые 10 минут с 06:00 до 22:59 по UTC (это 09:00 - 01:59 по МСК)
+    # Формат cron: минута час день месяц день_недели
+    - cron: '*/10 6-22 * * *'
+  
+  # Возможность запустить вручную из вкладки Actions на GitHub
+  workflow_dispatch:
+
+jobs:
+  wake-up:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Backend
+        run: |
+          echo "Pinging backend to keep it awake..."
+          curl -s -o /dev/null -w "%{http_code}" https://todo-spring-boot-m3g2.onrender.com/actuator/health
+          echo "Done!"
